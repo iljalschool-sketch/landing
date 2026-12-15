@@ -538,7 +538,9 @@
                         </p>
                         ${강의.target ? `<p class="text-slate-500 text-xs mt-1">교육 대상 · ${esc(강의.target)}</p>` : ''}
                         ${강의.url && 강의.status === '신청가능'
-                            ? '<p class="text-accent text-xs mt-1 font-bold">신청하러 가기 →</p>' : ''}`;
+                            ? '<p class="text-accent text-xs mt-1 font-bold">신청하러 가기 →</p>' : ''}
+                        ${강의.url && 강의.status === '오픈예정'
+                            ? '<p class="text-slate-400 text-xs mt-1 font-bold">커리큘럼 보러 가기 →</p>' : ''}`;
                     const 클래스 = `career-item${그룹.highlight ? ' highlight' : ''}`;
 
                     return 강의.url

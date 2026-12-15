@@ -35,7 +35,8 @@
           "status": "오픈예정",
           "expires": "2027-03-24",
           "count": 5,
-          "year": 2027
+          "year": 2027,
+          "url": "https://kacademy.kisti.re.kr/eduappl/eduappl/eduActiveViewInfo.do?crsOprtnSeq=2676&crsMastSeq=K449&crsEduTpye=searchInfo&pageIndex=1&searchListCnt=10&searchCrsClssSeq=&searchCrsTtl=%EC%97%85%EB%AC%B4%EC%9E%90%EB%8F%99%ED%99%94&dspLinkMenuId=KO0014&dspMenuId=KO0014&_csrf=59fc1c65-0f3c-4072-b6d2-45fa447aedfd"
         },
         {
           "title": "함수 없이 끝내는 엑셀 데이터 정리 · 요약 · 시각화",
