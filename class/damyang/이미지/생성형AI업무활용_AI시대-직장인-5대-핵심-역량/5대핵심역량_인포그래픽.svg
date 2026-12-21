@@ -1,0 +1,79 @@
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" font-family="'Pretendard','Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif">
+  <defs>
+    <style>
+      .title{font-size:32px;font-weight:800;fill:#2b3540}
+      .sub{font-size:16px;fill:#7d8893}
+      .ph{font-size:16px;font-weight:800;fill:#fff;letter-spacing:2px}
+      .num{font-size:20px;font-weight:800;fill:#fff}
+      .ct{font-size:23px;font-weight:800;fill:#2b3540}
+      .cd{font-size:17px;fill:#5f6b78}
+      .hubt{font-size:20px;font-weight:800;fill:#2b3540}
+      .hubs{font-size:14px;fill:#7d8893}
+      .emoji{font-family:'Segoe UI Emoji','Apple Color Emoji',sans-serif}
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1280" height="720" fill="#f7f9f8"/>
+
+  <!-- 헤더 -->
+  <text class="title" x="640" y="46" text-anchor="middle">AI 시대 직장인의 5대 핵심 역량</text>
+  <rect x="520" y="58" width="120" height="5" rx="2.5" fill="#1f9d6b"/>
+  <rect x="640" y="58" width="120" height="5" rx="2.5" fill="#ef8a1f"/>
+  <text class="sub" x="640" y="86" text-anchor="middle">기술보다 중요한 — 인간 고유의 역할과 태도</text>
+
+  <!-- 연결선 (카드 뒤) -->
+  <g stroke="#d2d9dc" stroke-width="2.5">
+    <line x1="640" y1="300" x2="500" y2="205"/>
+    <line x1="640" y1="300" x2="500" y2="355"/>
+    <line x1="640" y1="300" x2="780" y2="205"/>
+    <line x1="640" y1="300" x2="780" y2="355"/>
+    <line x1="640" y1="300" x2="640" y2="470"/>
+  </g>
+
+  <!-- 그룹 라벨 -->
+  <rect x="235" y="110" width="90" height="30" rx="15" fill="#1f9d6b"/><text class="ph" x="280" y="130" text-anchor="middle">능력</text>
+  <rect x="955" y="110" width="90" height="30" rx="15" fill="#ef8a1f"/><text class="ph" x="1000" y="130" text-anchor="middle">태도</text>
+  <rect x="595" y="430" width="90" height="30" rx="15" fill="#5b6b7a"/><text class="ph" x="640" y="450" text-anchor="middle">연결</text>
+
+  <!-- 중심 허브 -->
+  <circle cx="640" cy="300" r="92" fill="#eef3f1" stroke="#d8e0dd" stroke-width="2"/>
+  <path d="M640 210 A90 90 0 0 1 730 300" stroke="#1f9d6b" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M640 390 A90 90 0 0 1 550 300" stroke="#ef8a1f" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <text class="emoji" x="640" y="294" text-anchor="middle" font-size="42">🧑‍💼</text>
+  <text class="hubt" x="640" y="332" text-anchor="middle">핵심 인재</text>
+  <text class="hubs" x="640" y="353" text-anchor="middle">AI 시대</text>
+
+  <!-- ① 인지·문제정의 (좌상, 초록) -->
+  <rect x="60" y="150" width="440" height="110" rx="18" fill="#fff" stroke="#1f9d6b" stroke-width="2"/>
+  <circle cx="104" cy="192" r="24" fill="#1f9d6b"/><text class="num" x="104" y="199" text-anchor="middle">1</text>
+  <text class="ct" x="146" y="200">인지 · 문제정의</text>
+  <text class="cd" x="146" y="234">문제를 정의하고, <tspan font-weight="700" fill="#1f9d6b">올바른 질문</tspan>을 던지기</text>
+
+  <!-- ② AI 리터러시·데이터 (좌하, 초록) -->
+  <rect x="60" y="300" width="440" height="110" rx="18" fill="#fff" stroke="#1f9d6b" stroke-width="2"/>
+  <circle cx="104" cy="342" r="24" fill="#1f9d6b"/><text class="num" x="104" y="349" text-anchor="middle">2</text>
+  <text class="ct" x="146" y="350">AI 리터러시 · 데이터</text>
+  <text class="cd" x="146" y="384"><tspan font-weight="700" fill="#1f9d6b">AI 원리·한계</tspan> 이해, 데이터 구조화·활용</text>
+
+  <!-- ④ 자기관리·학습민첩성 (우상, 오렌지) -->
+  <rect x="780" y="150" width="440" height="110" rx="18" fill="#fff" stroke="#ef8a1f" stroke-width="2"/>
+  <circle cx="824" cy="192" r="24" fill="#ef8a1f"/><text class="num" x="824" y="199" text-anchor="middle">4</text>
+  <text class="ct" x="866" y="196">자기관리 · 학습민첩성</text>
+  <text class="cd" x="866" y="224">끊임없는 <tspan font-weight="700" fill="#ef8a1f">학습·폐기·재학습</tspan></text>
+  <text class="cd" x="866" y="247"><tspan font-weight="700" fill="#ef8a1f">(Learn-Unlearn-Relearn)</tspan></text>
+
+  <!-- ⑤ 윤리·보안 (우하, 오렌지) -->
+  <rect x="780" y="300" width="440" height="110" rx="18" fill="#fff" stroke="#ef8a1f" stroke-width="2"/>
+  <circle cx="824" cy="342" r="24" fill="#ef8a1f"/><text class="num" x="824" y="349" text-anchor="middle">5</text>
+  <text class="ct" x="866" y="350">윤리 · 보안</text>
+  <text class="cd" x="866" y="384">편향·유출·저작권 식별, <tspan font-weight="700" fill="#ef8a1f">책임 있게</tspan> 사용</text>
+
+  <!-- ③ 협업·커뮤니케이션 (하단, 중립) -->
+  <rect x="420" y="470" width="440" height="110" rx="18" fill="#fff" stroke="#5b6b7a" stroke-width="2"/>
+  <circle cx="464" cy="512" r="24" fill="#5b6b7a"/><text class="num" x="464" y="519" text-anchor="middle">3</text>
+  <text class="ct" x="506" y="520">협업 · 커뮤니케이션</text>
+  <text class="cd" x="506" y="554">인간–AI <tspan font-weight="700" fill="#2b3540">맥락 연결</tspan>, 동료와 공유·검증</text>
+
+  <!-- 하단 -->
+  <text class="sub" x="640" y="700" text-anchor="middle" font-size="14" fill="#9aa3ad">AI가 잘하는 일은 맡기고 — 사람은 질문·판단·책임에 집중　|　WEF 2025 · OECD 기반</text>
+</svg>

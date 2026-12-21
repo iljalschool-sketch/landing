@@ -1,0 +1,67 @@
+<svg viewBox="0 0 1024 372" xmlns="http://www.w3.org/2000/svg" font-family="'Pretendard','Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif">
+  <defs>
+    <style>
+      .hd{font-size:30px;font-weight:800;fill:#2b3540}
+      .big{font-size:48px;font-weight:800}
+      .lab{font-size:19px;font-weight:800;fill:#2b3540}
+      .gl{font-size:14px;fill:#7d8893}
+      .chip{font-size:11px;font-weight:800}
+      .ex{font-size:13px;fill:#4a5568}
+      .plus{font-size:28px;font-weight:800;fill:#c2cad0}
+    </style>
+  </defs>
+
+  <!-- 제목 -->
+  <text class="hd" x="512" y="48" text-anchor="middle">이것만 기억하자!</text>
+  <rect x="392" y="62" width="120" height="5" rx="2.5" fill="#1f9d6b"/>
+  <rect x="512" y="62" width="120" height="5" rx="2.5" fill="#ef8a1f"/>
+
+  <!-- 결합 기호 -->
+  <text class="plus" x="261" y="228" text-anchor="middle">+</text>
+  <text class="plus" x="511" y="228" text-anchor="middle">+</text>
+  <text class="plus" x="761" y="228" text-anchor="middle">+</text>
+
+  <!-- 너 : 역할 -->
+  <rect x="20" y="92" width="232" height="260" rx="18" fill="#fff" stroke="#1f9d6b" stroke-width="2"/>
+  <text class="big" x="136" y="148" text-anchor="middle" fill="#1f9d6b">너</text>
+  <line x1="50" y1="164" x2="222" y2="164" stroke="#e4e8ea" stroke-width="1.5"/>
+  <text class="lab" x="136" y="190" text-anchor="middle">역할</text>
+  <text class="gl" x="136" y="211" text-anchor="middle">누구로서</text>
+  <rect x="36" y="226" width="200" height="104" rx="10" fill="#e7f5ee"/>
+  <text class="chip" x="52" y="248" fill="#1f9d6b">예시</text>
+  <text class="ex" x="52" y="272">정중한 이메일을</text>
+  <text class="ex" x="52" y="292">써주는 도우미</text>
+
+  <!-- 나 : 상황·규칙 -->
+  <rect x="270" y="92" width="232" height="260" rx="18" fill="#fff" stroke="#ef8a1f" stroke-width="2"/>
+  <text class="big" x="386" y="148" text-anchor="middle" fill="#ef8a1f">나</text>
+  <line x1="300" y1="164" x2="472" y2="164" stroke="#e4e8ea" stroke-width="1.5"/>
+  <text class="lab" x="386" y="190" text-anchor="middle">상황 · 규칙</text>
+  <text class="gl" x="386" y="211" text-anchor="middle">어떤 상황에서</text>
+  <rect x="286" y="226" width="200" height="104" rx="10" fill="#fdecd8"/>
+  <text class="chip" x="302" y="248" fill="#e07d12">예시</text>
+  <text class="ex" x="302" y="272">○○팀 대리로서,</text>
+  <text class="ex" x="302" y="292">결과만 필요해</text>
+
+  <!-- 형 : 출력 형식 -->
+  <rect x="520" y="92" width="232" height="260" rx="18" fill="#fff" stroke="#1f9d6b" stroke-width="2"/>
+  <text class="big" x="636" y="148" text-anchor="middle" fill="#1f9d6b">형</text>
+  <line x1="550" y1="164" x2="722" y2="164" stroke="#e4e8ea" stroke-width="1.5"/>
+  <text class="lab" x="636" y="190" text-anchor="middle">출력 형식</text>
+  <text class="gl" x="636" y="211" text-anchor="middle">어떤 형식으로</text>
+  <rect x="536" y="226" width="200" height="104" rx="10" fill="#e7f5ee"/>
+  <text class="chip" x="552" y="248" fill="#1f9d6b">예시</text>
+  <text class="ex" x="552" y="272">표로, 문장마다</text>
+  <text class="ex" x="552" y="292">줄바꿈해서</text>
+
+  <!-- 해 : 과업·로직 -->
+  <rect x="770" y="92" width="232" height="260" rx="18" fill="#fff" stroke="#ef8a1f" stroke-width="2"/>
+  <text class="big" x="886" y="148" text-anchor="middle" fill="#ef8a1f">해</text>
+  <line x1="800" y1="164" x2="972" y2="164" stroke="#e4e8ea" stroke-width="1.5"/>
+  <text class="lab" x="886" y="190" text-anchor="middle">과업 · 로직</text>
+  <text class="gl" x="886" y="211" text-anchor="middle">무엇을</text>
+  <rect x="786" y="226" width="200" height="104" rx="10" fill="#fdecd8"/>
+  <text class="chip" x="802" y="248" fill="#e07d12">예시</text>
+  <text class="ex" x="802" y="272">인사말 포함</text>
+  <text class="ex" x="802" y="292">메일로 변환해줘</text>
+</svg>
