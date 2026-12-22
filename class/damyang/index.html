@@ -894,6 +894,7 @@
     <span class="sep" aria-hidden="true"></span>
     <button class="tool" id="btnTheme" type="button" aria-label="다크 모드 전환" data-tip="테마 전환"><i data-lucide="moon" class="i-moon"></i><i data-lucide="sun" class="i-sun"></i></button>
     <button class="tool" id="btnMine" type="button" aria-label="내가 고친 프롬프트를 텍스트 파일로 저장" data-tip="내 프롬프트 저장 (.txt)"><i data-lucide="file-down"></i></button>
+    <button class="tool" id="btnAns" type="button" aria-label="교안의 정답 프롬프트를 챕터별로 정리해 텍스트 파일로 저장" data-tip="정답 프롬프트 저장 (.txt)"><i data-lucide="file-check"></i></button>
     <button class="tool" id="btnPrint" type="button" aria-label="인쇄" data-tip="인쇄 / PDF"><i data-lucide="printer"></i></button>
     <button class="tool" id="btnTop" type="button" aria-label="맨 위로" data-tip="맨 위로"><i data-lucide="arrow-up-to-line"></i></button>
   </nav>
@@ -914,6 +915,7 @@
   <div class="mrow"><span>맨 위로</span><button class="mbtn" id="msTop" type="button"><i data-lucide="arrow-up-to-line"></i></button></div>
   <div class="mrow"><span>인쇄 · PDF</span><button class="mbtn" id="msPrint" type="button"><i data-lucide="printer"></i></button></div>
   <div class="mrow"><span>내 프롬프트 저장</span><button class="mbtn" id="msMine" type="button" aria-label="내 프롬프트 저장"><i data-lucide="file-down"></i></button></div>
+  <div class="mrow"><span>정답 프롬프트 저장</span><button class="mbtn" id="msAns" type="button" aria-label="정답 프롬프트 저장"><i data-lucide="file-check"></i></button></div>
 </div>
 <div class="zoom" id="zoom" role="dialog" aria-label="다이어그램 크게 보기">
   <div class="zoom-h"><span id="zoomTitle">다이어그램</span><button class="mbtn" id="zoomClose" type="button" aria-label="닫기"><i data-lucide="x"></i></button></div>
@@ -3046,6 +3048,66 @@ Cells(행, 2).Value = dMax</pre>
       toast(items.length + '개 프롬프트를 텍스트 파일로 저장했습니다');
     }
     ['btnMine', 'msMine'].forEach(function (id) { var b = document.getElementById(id); if (b) b.addEventListener('click', exportMine); });
+    /* ---- 정답 프롬프트: 교안에 실린 프롬프트 원문을 일차·챕터·절·소제목별로 정리해 .txt로 저장 (2026-12-22) ---- */
+    function 제목글(el) {
+      if (!el) return '';
+      var c = el.cloneNode(true), n = c.querySelector('.sn, .hn, .ch-num');
+      var 번호 = n ? n.textContent.trim() : '';
+      if (n) n.remove();
+      var 글 = c.textContent.replace(/\s+/g, ' ').trim();
+      return (번호 ? 번호 + ' ' : '') + 글;
+    }
+    function exportAnswers() {
+      var groups = [], 일차 = '', total = 0;
+      document.querySelectorAll('.part[id^="day"], section.chapter').forEach(function (el) {
+        if (el.matches('.part')) { var dm = el.id.match(/^day(\d+)/); if (dm) 일차 = dm[1] + '일차'; return; }
+        var num = el.querySelector('.ch-num') ? el.querySelector('.ch-num').textContent.trim() : '';
+        var h2 = el.querySelector('h2'), ch = h2 ? h2.textContent.replace(/\s+/g, ' ').trim() : '';
+        var 절 = '', 소 = '', items = [];
+        el.querySelectorAll('h3, h4, .codebox.prompt').forEach(function (x) {
+          if (x.tagName === 'H3') { 절 = 제목글(x); 소 = ''; return; }
+          if (x.tagName === 'H4') { if (!x.closest('.card, .callout, .fold-box, .codebox, .cards')) 소 = 제목글(x); return; }
+          var pre = x.querySelector('pre'); if (!pre) return;
+          var body = pre.textContent.replace(/^\n+|\s+$/g, ''); if (!body.trim()) return;
+          var pt = x.querySelector('.ph .pt') ? x.querySelector('.ph .pt').textContent.trim() : '';
+          var fold = x.closest('details.fold-box'), sm = fold && fold.querySelector('summary');
+          var 정답 = !!(sm && /정답/.test(sm.textContent));
+          items.push({ 절: 절, 소: 소, pt: pt, 정답: 정답, body: body });
+        });
+        if (items.length) { groups.push({ 일차: 일차, head: (num ? num + ' ' : '') + ch, items: items }); total += items.length; }
+      });
+      if (!total) { toast('이 교안에는 프롬프트가 없습니다'); return; }
+      var d = new Date();
+      var line = '==============================', thin = '------------------------------';
+      var out = ['[정답 프롬프트] ' + document.title, '교안에 실린 프롬프트 ' + total + '개 · 일차 › 챕터 › 절 › 소제목 순서', line, ''];
+      var 목차 = ['[목차]'], 앞일차 = null, k = 0;
+      groups.forEach(function (g) {
+        if (g.일차 && g.일차 !== 앞일차) { 목차.push((앞일차 ? '\n' : '') + '  ' + g.일차); 앞일차 = g.일차; }
+        목차.push('    ' + g.head + ' (' + g.items.length + '개)');
+      });
+      out = out.concat(목차, '', line, '');
+      앞일차 = null;
+      groups.forEach(function (g) {
+        var day = g.일차;
+        if (day && day !== 앞일차) { out.push('', '━━━━━━━━ ' + day + ' ━━━━━━━━', ''); 앞일차 = day; }
+        out.push('■ ' + g.head, '');
+        g.items.forEach(function (it) {
+          k += 1;
+          var 위치 = [it.절, it.소].filter(Boolean).join(' › ');
+          var 이름 = it.pt && it.pt !== '프롬프트' && it.pt !== it.소.replace(/^\d+\.\s*/, '') && it.pt !== it.절.replace(/^[\d.]+\s*/, '') && it.pt !== g.head.replace(/^\d+\s*/, '') ? it.pt : '';
+          var 머리 = [위치, 이름].filter(Boolean).join('  — ') || '챕터 본문';
+          out.push('  [' + k + ']' + (it.정답 ? ' (정답)' : '') + ' ' + 머리, thin, it.body, '', '');
+        });
+      });
+      var text = '\ufeff' + out.join('\r\n').replace(/\r?\n/g, '\r\n');
+      var name = '정답프롬프트_' + document.title.replace(/[\/:*?"<>|]+/g, '').replace(/\s+/g, '_').slice(0, 40) + '.txt';
+      var url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+      var a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1000);
+      toast(total + '개 정답 프롬프트를 챕터별로 정리해 저장했습니다');
+    }
+    ['btnAns', 'msAns'].forEach(function (id) { var b = document.getElementById(id); if (b) b.addEventListener('click', exportAnswers); });
+
   })();
 </script>
 </body>
