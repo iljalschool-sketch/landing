@@ -1949,6 +1949,7 @@ DESIGN GUIDE (슬라이드 디자인 지침)
       <p>개발도구가 없을 경우: 파일 &gt; 옵션 &gt; 사용자 리본 메뉴 &gt; 개발 도구 체크</p>
       <p></p>
       <ol class="steps"><li>메뉴 &gt; <code>삽입</code> &gt; <code>모듈</code> 선택</li><li>원하는 코드 작성</li><li><code>F5</code> 키 또는 실행 버튼 클릭</li></ol>
+      <div class="callout warn"><span class="ci"><i data-lucide="info"></i></span><div class="cb"><p><a href="https://youtu.be/Att2v6r2NBw" target="_blank" rel="noopener noreferrer"><strong>VBA 개발창 설정과 기본기 영상 (14분)</strong></a></p></div></div>
       <h4><span class="hn">5.</span>주의사항</h4>
       <ul><li><strong>Ctrl+Z안됨: </strong>실수로 데이터가 삭제되거나 손상될 수 있으므로 <strong>백업 필수</strong></li><li>VBA코드가 삽입된 파일은 xlsm파일로 저장해야 코드가 함께 저장됨</li><li>VBA는 <strong>보안 경고</strong>가 뜰 수 있으므로 공유시 미리 공지하는 것이 좋음</li><li>Mac 버전 Excel에서는 일부 기능이 제한될 수 있음</li></ul>
       <h4><span class="hn">6.</span>소소하지만 유용한 팁</h4>
@@ -1990,6 +1991,7 @@ DESIGN GUIDE (슬라이드 디자인 지침)
       <h3 id="자동화-VBA-실습-시트복사-합치기-나누기-입력-s4"><span class="sn">7.4</span>시트 복사하기</h3>
       <figure class="illus"><img src="이미지/자동화_VBA-실습-시트복사-합치기-나누기-입력/06_image.png" alt=""></figure>
       <ul><li>같은 형식의 시트를 복사해서 1월부터 12월까지 개별 시트로 만들어보자.</li><ul><li>A1셀에는 “재무팀 M월 근태 보고서”라는 텍스트가 들어가야 한다.</li><li>모든 시트의 형식은 그대로 유지되어야 한다.</li><li>시트명은 1월부터 12월까지 순차적으로 입력되어야한다.</li><li>(원본 시트는 삭제하지 말고 숨기기 처리 한다.)</li></ul></ul>
+      <div class="callout warn"><span class="ci"><i data-lucide="info"></i></span><div class="cb"><p><a href="https://youtu.be/oLEoK_VTSmY" target="_blank" rel="noopener noreferrer"><strong>양식 복사해서 시트명 바꾸기 시연 영상 (11분)</strong></a></p><p><a href="https://youtu.be/PwJTBAUJuZg" target="_blank" rel="noopener noreferrer"><strong>같은 양식의 시트를 거래처별로 만들기 시연 영상 (9분)</strong></a></p></div></div>
       <h4><span class="hn">1.</span>내 프롬프트 만들기</h4>
 <p>위 설명을 읽고 아래 틀의 빈칸을 직접 채워 AI에게 요청</p>
 <div class="codebox prompt" data-kind="프롬프트"><div class="ph"><i data-lucide="message-square-text"></i><span class="pl">프롬프트</span><span class="pt">내 프롬프트 만들기</span><button type="button" class="copy-btn" aria-label="코드 복사"><i data-lucide="copy"></i><span>복사</span></button></div>
@@ -2031,6 +2033,7 @@ DESIGN GUIDE (슬라이드 디자인 지침)
 2026년 재무팀 근태 보고서.xlsx로 저장</pre></div></div></details>
       <h3 id="자동화-VBA-실습-시트복사-합치기-나누기-입력-s5"><span class="sn">7.5</span>데이터 합치기</h3>
       <ul><li>같은 형식으로 되어있는 데이터를 세로 방향으로 합쳐보자.(어펜드)</li><ul><li>파일들은 하나의 폴더 안에 들어있다.</li><li>모든 파일의 형식은 동일하다.</li><li>거래일자 순으로 오름차순 정렬한다.</li><li>사용된 모든 열의 폭을 자동 맞춤 한다.</li><li>헤더는 하늘색으로 칠한다.</li></ul></ul>
+      <div class="callout warn"><span class="ci"><i data-lucide="info"></i></span><div class="cb"><p><a href="https://youtu.be/2ERo9T7tHGg" target="_blank" rel="noopener noreferrer"><strong>같은 폴더 안의 엑셀 파일 하나로 합치기 시연 영상 (9분)</strong></a></p></div></div>
       <h4><span class="hn">1.</span>내 프롬프트 만들기</h4>
 <p>위 설명을 읽고 아래 틀의 빈칸을 직접 채워 AI에게 요청</p>
 <div class="codebox prompt" data-kind="프롬프트"><div class="ph"><i data-lucide="message-square-text"></i><span class="pl">프롬프트</span><span class="pt">내 프롬프트 만들기</span><button type="button" class="copy-btn" aria-label="코드 복사"><i data-lucide="copy"></i><span>복사</span></button></div>
@@ -2076,6 +2079,7 @@ DESIGN GUIDE (슬라이드 디자인 지침)
       <ul><li>거래처명 별로 데이터를 나누어보자.</li><ul><li>“취합데이터”시트에 있는 자료를 거래처명별로 필터링해서 각각의 시트로 저장한다.</li><li>해당 파일에 있는 모든 시트를 시트명을 파일명으로 하는 각각의 파일로 저장한다.</li></ul></ul>
 <ul><li>두 단계로 나누어 코드를 요청한 뒤, 마지막에 두 코드를 한 번에 실행</li><ul><li>거래처명별로 시트 나누기</li><li>모든 시트를 각각의 파일로 저장</li></ul></ul>
 <h4><span class="hn">1.</span>거래처명별로 시트 나누기</h4>
+      <div class="callout warn"><span class="ci"><i data-lucide="info"></i></span><div class="cb"><p><a href="https://youtu.be/K6DC8nyuJHU" target="_blank" rel="noopener noreferrer"><strong>회사별로 필터링해서 시트에 나눠 저장하기 시연 영상 (19분)</strong></a></p></div></div>
 <p>위 설명을 읽고 아래 틀의 빈칸을 직접 채워 AI에게 요청</p>
 <div class="codebox prompt" data-kind="프롬프트"><div class="ph"><i data-lucide="message-square-text"></i><span class="pl">프롬프트</span><span class="pt">거래처명별로 시트 나누기</span><button type="button" class="copy-btn" aria-label="코드 복사"><i data-lucide="copy"></i><span>복사</span></button></div>
 <pre>너는 엑셀 VBA전문가야.
@@ -2116,6 +2120,7 @@ DESIGN GUIDE (슬라이드 디자인 지침)
 # output
 현재 파일에 변경사항을 그냥 저장</pre></div></div></details>
 <h4><span class="hn">2.</span>모든 시트를 각각의 파일로 저장</h4>
+      <div class="callout warn"><span class="ci"><i data-lucide="info"></i></span><div class="cb"><p><a href="https://youtu.be/OIG27Cb_8Qc" target="_blank" rel="noopener noreferrer"><strong>각 시트를 개별 파일로 저장하기 시연 영상 (17분)</strong></a></p></div></div>
 <p>시트 나누기 코드를 만든 대화에 이어서 아래 틀의 빈칸을 채워 요청</p>
 <div class="codebox prompt" data-kind="프롬프트"><div class="ph"><i data-lucide="message-square-text"></i><span class="pl">프롬프트</span><span class="pt">모든 시트를 각각의 파일로 저장</span><button type="button" class="copy-btn" aria-label="코드 복사"><i data-lucide="copy"></i><span>복사</span></button></div>
 <pre>너는 엑셀 VBA전문가야.
